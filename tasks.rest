@@ -23,3 +23,17 @@ content-type: application/json
     "title": "updated task",
     "completed": true
 }
+
+####
+
+PATCH http://localhost:3000/tasks/4
+content-type : application/json
+
+{
+    "completed": false
+}
+
+####
+
+DELETE http://localhost:3000/tasks/4
+

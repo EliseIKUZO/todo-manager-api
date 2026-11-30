@@ -67,6 +67,41 @@ app.put("/tasks/:id", (req, res) => {
     });
 });
 
+// partially update a task by id
+
+app.patch("/tasks/:id", (req, res) => {
+    const id = Number(req.params.id);
+    const task = tasks.find(task => task.id === id);
+
+    if(!task) {
+        return res.status(404).json({
+            message: "Task not found"
+        });
+    }
+    // Update the task with the provided fields
+    Object.assign(task, req.body);
+    res.json({
+        message: "Task updated successfully",
+        task: task
+    });
+});
+
+// delete a task by id
+
+app.delete("/tasks/:id", (req, res) => {
+    const id = Number(req.params.id);
+    const taskIndex = tasks.findIndex(task => task.id === id);
+    if(taskIndex === -1) {
+        return res.status(404).json({message: "Task not found"})
+    
+    }
+    const deletedTask = tasks.splice(taskIndex, 1);
+    res.status(200).json({
+        message: "Task deleted successfully",
+        task: deletedTask[0]
+    });
+});
+
 app.listen(3000, () => {
     console.log("Server is running on port 3000");
 });
