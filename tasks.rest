@@ -1,1 +1,25 @@
 GET http://localhost:3000/tasks
+
+######
+
+GET http://localhost:3000/tasks/2
+
+#####
+
+POST http://localhost:3000/tasks
+content-type: application/json
+
+{
+    "title": "New Task",
+    "completed": false
+}
+
+####
+
+PUT http://localhost:3000/tasks/2
+content-type: application/json
+
+{
+    "title": "updated task",
+    "completed": true
+}
