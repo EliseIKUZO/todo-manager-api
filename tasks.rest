@@ -1,39 +1,55 @@
+### Create a task
+POST http://localhost:3000/tasks
+Content-Type: application/json
+
+{
+  "title": "Learn Prisma",
+  "description": "Practice creating tasks using Prisma and PostgreSQL",
+  "priority": "High"
+}
+
+###
 GET http://localhost:3000/tasks
 
-######
 
-GET http://localhost:3000/tasks/2
-
-#####
-
-POST http://localhost:3000/tasks
-content-type: application/json
+### Update a task
+PUT http://localhost:3000/tasks/1
+Content-Type: application/json
 
 {
-    "title": "New Task",
-    "completed": false
+  "title": "Learn Prisma",
+  "description": "Practice updating tasks using Prisma",
+  "completed": true,
+  "priority": "High"
 }
 
 ####
+### Delete a task
+DELETE http://localhost:3000/tasks/1
 
-PUT http://localhost:3000/tasks/2
-content-type: application/json
 
-{
-    "title": "updated task",
-    "completed": true
-}
-
-####
-
-PATCH http://localhost:3000/tasks/4
-content-type : application/json
+####Register a user
+POST http://localhost:3000/users/register
+Content-Type: application/json
 
 {
-    "completed": false
+  "name": "Elise",
+  "email": "elise@example.com",
+  "password": "MyTestPassword123!"
 }
 
-####
+### Login a user
+POST http://localhost:3000/users/login
+Content-Type: application/json
 
-DELETE http://localhost:3000/tasks/4
+{
+  "email": "elise@example.com",
+  "password": "MyTestPassword123!"
+}
 
+### Get tasks without a token
+GET http://localhost:3000/tasks
+
+### Get tasks with authentication
+GET http://localhost:3000/tasks
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJlbGlzZUBleGFtcGxlLmNvbSIsImlhdCI6MTc5NzM0MzY3MSwiZXhwIjoxNzk3NDMwMDcxfQ.mipNGDVpUdL4rEU5gpjiQqjD7CHgZygJGHgfWUOGnBA
